@@ -105,6 +105,7 @@
             <li>Akaun <b>Claude</b> yang ada <b>Claude Code</b> (app Claude atau claude.ai).</li>
             <li>Akaun <b>GitHub</b> percuma → buka repo <a id="repo-link" href="#" target="_blank" rel="noopener">suruh-ai</a> → tekan <b>Fork</b>.</li>
             <li>Dalam Claude → <b>Code</b> → sambung GitHub → pilih repo itu.</li>
+            <li>Ketik nama environment di bawah kotak mesej (biasanya <b>Default</b>) → ikon tetapan → <b>Network access: Full</b> → Save. Ini supaya Claude boleh ambil video dari Google Drive dan buat transkrip.</li>
           </ul>
         </div>
         <ol class="plan">
@@ -226,11 +227,11 @@ function temaGrid(open) {
   if (open) document.querySelectorAll('#tgrid input').forEach(b => b.addEventListener("change", () => { TEMA_SEL = b.value; refreshSel(); }));
 }
 function prompt(codes) {
-  const L = ['Edit video saya guna skill "30 Gaya Video Cikgu Mirul" (repo suruh-ai).'];
+  const L = ['Suruh AI: edit video saya guna skill suruh-ai-edit-video (repo suruh-ai).'];
   if (TEMA_SEL) {
     const t = TEMA.find(x => x[0] === TEMA_SEL); const tp = S && (S.rewards || []).find(r => r.kind === "theme" && r.unlocked && r.url);
     L.push(`Tema: ${TEMA_SEL} ${t ? t[1] : ""} — rancang B-roll automatik ikut catalog_tema.md.`);
-    if (tp) L.push(`Pek Tema Wow: muat turun ${tp.url} dan unzip ke .claude/skills/gaya-cikgu-mirul/ sebelum edit.`);
+    if (tp) L.push(`Pek Tema Wow: muat turun ${tp.url} dan unzip ke folder enjin Suruh AI sebelum edit.`);
   }
   if (codes) {
     L.push("Gaya: " + codes.join(" "));
@@ -238,7 +239,7 @@ function prompt(codes) {
     const need = codes.map(c => all.find(x => x[0] === c)).filter(x => x && x[1]).map(x => `${x[0]} → ${x[1]}: ___`);
     if (need.length) L.push("Bahan saya:", ...need);
     const pk = S && (S.rewards || []).find(r => r.kind === "pack" && r.unlocked && r.url);
-    if (codes.some(c => c.startsWith("P")) && pk) L.push(`Pek Gaya Baharu: muat turun ${pk.url} dan unzip ke .claude/skills/gaya-cikgu-mirul/ sebelum edit.`);
+    if (codes.some(c => c.startsWith("P")) && pk) L.push(`Pek Gaya Baharu: muat turun ${pk.url} dan unzip ke folder enjin Suruh AI sebelum edit.`);
   } else L.push("Tonton video saya, pilihkan 5–6 gaya yang paling sesuai, dan terangkan kenapa sebelum mula edit.");
   L.push("Video: (link Google Drive / saya upload dalam chat ini)", "Format: 9:16 (1080×1920). Kekalkan suara asal saya.");
   return L.join("\n");
