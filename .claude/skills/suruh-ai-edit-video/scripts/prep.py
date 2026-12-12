@@ -1,9 +1,9 @@
 """Normalise a phone video for editing: honour rotation, tone-map HDR (iPhone HLG/PQ) to SDR,
 30 fps CFR, 1080x1920 (cover-crop or blurred-fit for landscape), clean voice track.
 python3 prep.py <in> <project dir>   ->  <project>/assets/main.mp4 (silent) + main.wav + probe.json"""
-import json, subprocess, sys
+import json, os, subprocess, sys
 src, proj = sys.argv[1], sys.argv[2]
-A = f"{proj}/assets"
+A = f"{proj}/assets"; os.makedirs(A, exist_ok=True)
 pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", src], capture_output=True, text=True, check=True).stdout)
 v = next(s for s in pr["streams"] if s["codec_type"] == "video")
 rot = 0

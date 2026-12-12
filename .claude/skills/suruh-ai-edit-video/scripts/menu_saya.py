@@ -69,7 +69,7 @@ button{{min-height:44px;border-radius:12px;border:0;background:var(--gold);color
 const io=new IntersectionObserver(es=>es.forEach(e=>{{const v=e.target;if(e.isIntersecting){{v.preload="auto";v.play().catch(()=>{{}})}}else v.pause()}}),{{rootMargin:"200px"}});
 document.querySelectorAll("video").forEach(v=>io.observe(v));
 document.querySelectorAll("button[data-p]").forEach(b=>b.onclick=async()=>{{const m=JSON.parse(b.dataset.p);
-const msg=['Edit video saya guna skill "30 Gaya Video Cikgu Mirul", SAMA GAYA seperti video "'+m.name+'" ('+m.date+') dalam Menu Gaya Saya.'].concat(m.recipe).concat(["Resipi penuh: gaya-saya/menu.json → id "+m.id,"Video: (link Google Drive / saya upload dalam chat ini)"]).join("\\n");
+const msg=['Suruh AI: edit video saya guna skill suruh-ai-edit-video, SAMA GAYA seperti video "'+m.name+'" ('+m.date+') dalam Menu Gaya Saya.'].concat(m.recipe).concat(["Resipi penuh: gaya-saya/menu.json → id "+m.id,"Video: (link Google Drive / saya upload dalam chat ini)"]).join("\\n");
 try{{await navigator.clipboard.writeText(msg)}}catch(e){{prompt("Salin teks ini:",msg)}}const t=document.getElementById("t");t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1400)}});
 </script></body></html>'''
     open(f"{out}/index.html", "w").write(page)

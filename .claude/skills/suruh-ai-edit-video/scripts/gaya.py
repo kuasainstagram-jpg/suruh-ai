@@ -401,9 +401,9 @@ def E01(i, cid, d):
 <img id="{cid}-p" class="ab" src="assets/{i["image"]}" style="left:140px;top:260px;width:800px;height:820px;object-fit:contain" />
 <div id="{cid}-t" class="ab mont ol" style="left:40px;right:40px;top:1120px;text-align:center;font-size:78px;font-weight:900">{gold(i.get("title", ""))}</div>
 <div class="ab" style="left:0;right:0;top:1310px;display:flex;justify-content:center"><div style="position:relative">
-  <div id="{cid}-btn" class="mont" style="background:{GOLD};color:#0b0b0b;font-size:62px;font-weight:900;padding:26px 60px 18px;border-radius:999px;border:8px solid #0b0b0b;box-shadow:10px 12px 0 #0b0b0b">{esc(i.get("button", "DAFTAR SEKARANG"))}</div>
-  <div id="{cid}-ring" style="position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:8px solid #fff;opacity:0"></div>
-  <div id="{cid}-hand" class="emo" style="position:absolute;left:60%;top:50px;font-size:130px;opacity:0">👆</div></div></div>
+  <div id="{cid}-btn" data-layout-allow-overlap class="mont" style="background:{GOLD};color:#0b0b0b;font-size:62px;font-weight:900;padding:26px 60px 18px;border-radius:999px;border:8px solid #0b0b0b;box-shadow:10px 12px 0 #0b0b0b">{esc(i.get("button", "DAFTAR SEKARANG"))}</div>
+  <div id="{cid}-ring" data-layout-ignore style="position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:8px solid #fff;opacity:0"></div>
+  <div id="{cid}-hand" data-layout-ignore class="emo" style="position:absolute;left:60%;top:50px;font-size:130px;opacity:0">👆</div></div></div>
 <div class="ab" style="left:60px;right:60px;top:1500px;text-align:center;font-weight:700;font-size:38px;color:#E5E8EE">{esc(i.get("sub", ""))}</div>""", \
         [f'tl.fromTo("#{cid}-p", {{opacity:0,y:120,scale:.6,rotation:-8}}, {{opacity:1,y:0,scale:1,rotation:0,duration:.6,ease:"back.out(1.8)"}}, .1);',
          f'tl.to("#{cid}-p", {{y:-24,duration:.9,yoyo:true,repeat:{max(1, int((d - 1) / .9))},ease:"sine.inOut"}}, .8);',
@@ -423,10 +423,10 @@ def E02(i, cid, d):
   <div style="font-weight:800;font-size:44px;color:#B47A00;margin-top:4px">{esc(i.get("handle", ""))}</div>
   <div style="font-weight:600;font-size:38px;color:#444;margin-top:14px">{esc(i.get("line", ""))}</div>
   <div style="position:relative;display:inline-block;margin-top:34px">
-    <div id="{cid}-btn" class="mont" style="background:{ORANGE};color:#fff;font-size:56px;padding:22px 60px 16px;border-radius:999px;border:6px solid #0b0b0b">{esc(i.get("button", "+ FOLLOW"))}</div>
-    <div id="{cid}-ok" class="mont" style="position:absolute;left:50%;top:0;transform:translateX(-50%);background:#3DD68C;color:#0b0b0b;font-size:56px;padding:22px 44px 16px;border-radius:999px;border:6px solid #0b0b0b;opacity:0;white-space:nowrap">✓ FOLLOWING</div>
-    <div id="{cid}-ring" style="position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:8px solid {GOLD};opacity:0"></div>
-    <div id="{cid}-hand" class="emo" style="position:absolute;left:62%;top:40px;font-size:130px;opacity:0">👆</div></div></div>""", \
+    <div id="{cid}-btn" data-layout-allow-overlap class="mont" style="background:{ORANGE};color:#fff;font-size:56px;padding:22px 60px 16px;border-radius:999px;border:6px solid #0b0b0b">{esc(i.get("button", "+ FOLLOW"))}</div>
+    <div id="{cid}-ok" data-layout-allow-overlap class="mont" style="position:absolute;left:50%;top:0;transform:translateX(-50%);background:#3DD68C;color:#0b0b0b;font-size:56px;padding:22px 44px 16px;border-radius:999px;border:6px solid #0b0b0b;opacity:0;white-space:nowrap">✓ FOLLOWING</div>
+    <div id="{cid}-ring" data-layout-ignore style="position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:8px solid {GOLD};opacity:0"></div>
+    <div id="{cid}-hand" data-layout-ignore class="emo" style="position:absolute;left:62%;top:40px;font-size:130px;opacity:0">👆</div></div></div>""", \
         [f'tl.fromTo("#{cid}-c", {{opacity:0,y:120,rotation:4,scale:.85}}, {{opacity:1,y:0,rotation:-2,scale:1,duration:.55,ease:"back.out(1.8)"}}, .05);',
          f'tl.fromTo("#{cid}-hand", {{opacity:0,x:260,y:260}}, {{opacity:1,x:0,y:0,duration:.6,ease:"power3.out"}}, {r(tap - .7)});',
          f'tl.to("#{cid}-hand", {{scale:.85,duration:.08,yoyo:true,repeat:1}}, {r(tap - .05)});',

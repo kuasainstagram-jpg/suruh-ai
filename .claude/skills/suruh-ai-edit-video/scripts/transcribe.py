@@ -15,12 +15,23 @@ try:
 except Exception as e:
     print("faster-whisper tidak tersedia:", e, file=sys.stderr)
 if words is None:
-    r = subprocess.run(["npx", "--yes", "hyperframes", "transcribe", mono, "--model", "small", "--language", lang, "--json"], capture_output=True, text=True, cwd=proj)
-    path = f"{proj}/assets/transcript.json"
-    data = json.load(open(path)) if os.path.exists(path) else json.loads(r.stdout or "[]")
-    items = data.get("words", data) if isinstance(data, dict) else data
-    words = [[i.get("text", i.get("word", "")).strip(), round(i["start"], 3), round(i["end"], 3)] for i in items]
+    try:
+        r = subprocess.run(["npx", "--yes", "hyperframes", "transcribe", mono, "--model", "small", "--language", lang, "--json"], capture_output=True, text=True, cwd=proj, timeout=1800)
+        path = f"{proj}/assets/transcript.json"
+        data = json.load(open(path)) if os.path.exists(path) else json.loads(r.stdout or "[]")
+        if isinstance(data, dict):
+            if data.get("ok") is False: raise RuntimeError(json.dumps(data.get("error", data)))
+            data = data.get("words") or data.get("transcript") or data.get("data") or []
+            if isinstance(data, dict): data = data.get("words", [])
+        items = [i for i in data if isinstance(i, dict) and "start" in i and "end" in i]
+        words = [[str(i.get("text", i.get("word", ""))).strip(), round(i["start"], 3), round(i["end"], 3)] for i in items]
+    except Exception as e:
+        print("npx hyperframes transcribe gagal:", e, file=sys.stderr)
+        words = []
 words = [w for w in words if w[0]]
+if not words:
+    sys.exit("TRANSKRIP_GAGAL: model transkrip tak dapat dimuat turun (biasanya huggingface.co disekat).\n"
+             "Betulkan sekali: dalam sesi ini tekan menu ⋯ sebelah tajuk sesi -> Edit environment -> Network access: Full -> Save, kemudian buka sesi baharu dan tampal arahan semula (upload semula video jika perlu). Jangan reka kapsyen sendiri.")
 
 
 def snap_onsets(words, mono_path):
