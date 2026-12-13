@@ -1,6 +1,6 @@
 ---
 name: suruh-ai-edit-video
-description: 'Suruh AI: edit a phone video (9:16) with the Suruh AI style pack (30 Gaya, Premium P01-P49, Tema W01-W35): hooks, captions, number/proof cards, info cards, transitions and end cards, rendered to a real MP4 with the speaker''s own voice. Use when the message says "Suruh AI" (the dashboard prompt starts with "Suruh AI:"), names this skill (suruh-ai-edit-video), pastes Suruh AI codes such as "H01 C01 N01 K03 X03 E02", "Tema: W05" or P-codes, or mentions "30 Gaya Video Cikgu Mirul" or "gaya-cikgu-mirul". Input is a Google Drive link or a video uploaded in the chat. Not for video requests that do not mention Suruh AI or these codes.'
+description: 'Suruh AI: edit a phone video (9:16) with the Suruh AI style pack (30 Gaya, Premium P01-P49, Tema W01-W35): hooks, captions, number/proof cards, info cards, transitions and end cards, rendered to a real MP4 with the speaker''s own voice. Use when the message says "Suruh AI" (the dashboard prompt starts with "Suruh AI:"), names this skill (suruh-ai-edit-video), pastes Suruh AI codes such as "H01 C01 N01 K03 X03 E02", "Tema: W05" or P-codes, or mentions "30 Gaya Video Cikgu Mirul" or "gaya-cikgu-mirul". Input is a Google Drive link or a video uploaded in the chat. Not for Suruh AI Studio kit requests (folder SuruhAI_StarterKit, studio_job.py, "Suruh AI Studio", "Guna skill Suruh"): those use the separate suruh-ai-studio skill. Not for video requests that do not mention Suruh AI or these codes.'
 ---
 
 # Suruh AI — edit video guna phone
